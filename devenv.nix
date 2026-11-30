@@ -15,6 +15,9 @@
     version = "1.99.0";
   };
 
+  # The app reads .env itself; devenv doesn't need to load it.
+  dotenv.disableHint = true;
+
   # Runs once before the processes start: build, make sure there is a .env
   # with an app key, and bring the schema up to date.
   tasks."app:setup" = {
