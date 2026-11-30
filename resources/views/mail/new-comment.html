@@ -1,0 +1,7 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+{% block content %}
+<p><strong>{{ commenter }}</strong> commented on your link “{{ link_title }}”:</p>
+{% call mail.panel() %}{{ body }}{% endcall %}
+{{ mail.button("Read the thread", url) }}
+{% endblock %}

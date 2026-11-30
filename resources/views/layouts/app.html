@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1rem; color: #1f1a17; }
+    nav { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px solid #ddd; padding-bottom: .75rem; margin-bottom: 1.5rem; }
+    nav .brand { font-weight: 700; margin-right: auto; text-decoration: none; color: #d6331c; }
+    form.inline { display: inline; }
+    label { display: block; margin-top: .75rem; font-weight: 600; }
+    input[type=text], input[type=email], input[type=password], input[type=url], textarea { width: 100%; padding: .5rem; box-sizing: border-box; font: inherit; }
+    button { margin-top: .75rem; padding: .4rem .9rem; font: inherit; cursor: pointer; }
+    .status { background: #def3ec; padding: .5rem .75rem; border-radius: 4px; }
+    .error { color: #b3261e; margin: .25rem 0 0; font-size: .9rem; }
+    .muted { color: #6b615a; font-size: .9rem; }
+    li { margin-bottom: .75rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ route('links::index') }}">{{ app_name }}</a>
+    {% if auth_user %}
+      <span class="muted">{{ auth_user.name }}</span>
+      <form class="inline" method="POST" action="{{ route('auth::logout') }}">
+        {{ csrf_field() }}
+        <button>Log out</button>
+      </form>
+    {% else %}
+      <a href="{{ route('auth::show_login') }}">Log in</a>
+      <a href="{{ route('auth::show_register') }}">Register</a>
+    {% endif %}
+  </nav>
+
+  {% if session("status") %}<p class="status">{{ session("status") }}</p>{% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

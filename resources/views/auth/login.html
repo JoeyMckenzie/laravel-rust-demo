@@ -1,0 +1,13 @@
+{% extends "layouts.app" %}
+{% import "components" as ui %}
+{% block title %}Log in · {{ app_name }}{% endblock %}
+{% block content %}
+  <h1>Log in</h1>
+  <form method="POST" action="{{ route('auth::login') }}">
+    {{ csrf_field() }}
+    {{ ui.field("email", "Email", type="email", form="login") }}
+    {{ ui.field("password", "Password", type="password", form="login") }}
+    <label><input type="checkbox" name="remember" value="true"> Remember me</label>
+    <button>Log in</button>
+  </form>
+{% endblock %}

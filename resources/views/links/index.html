@@ -1,0 +1,33 @@
+{% extends "layouts.app" %}
+{% import "components" as ui %}
+{% block content %}
+  {% if auth_user %}
+    <form method="POST" action="{{ route('links::store') }}">
+      {{ csrf_field() }}
+      {{ ui.field("title", "Title") }}
+      {{ ui.field("url", "URL", type="url") }}
+      <button>Post link</button>
+    </form>
+  {% endif %}
+
+  <h1>Latest links</h1>
+  <p class="muted">{{ stats.links }} links · {{ stats.comments }} comments · {{ stats.members }} members</p>
+  <ol>
+    {% for link in links.data %}
+      <li>
+        <a href="{{ link.url }}">{{ link.title }}</a>
+        <div class="muted">
+          posted by {{ link.user.name }} {{ link.created_at | for_humans }} ·
+          <a href="{{ route('links::show', link.id) }}">{{ link.comments_count }} comments</a>
+        </div>
+      </li>
+    {% else %}
+      <li class="muted">Nothing here yet.</li>
+    {% endfor %}
+  </ol>
+
+  <p>
+    {% if links.prev_page_url %}<a href="{{ links.prev_page_url }}">← Newer</a>{% endif %}
+    {% if links.next_page_url %}<a href="{{ links.next_page_url }}">Older →</a>{% endif %}
+  </p>
+{% endblock %}

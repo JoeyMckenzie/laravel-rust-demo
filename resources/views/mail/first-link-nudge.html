@@ -1,0 +1,6 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+{% block content %}
+<p>Hi {{ name }}, you joined yesterday but haven't posted a link yet.</p>
+{{ mail.button("Post your first link", url) }}
+{% endblock %}

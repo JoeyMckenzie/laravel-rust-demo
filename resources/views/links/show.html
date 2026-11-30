@@ -1,0 +1,39 @@
+{% extends "layouts.app" %}
+{% import "components" as ui %}
+{% block title %}{{ link.title }} · {{ app_name }}{% endblock %}
+{% block content %}
+  <h1><a href="{{ link.url }}">{{ link.title }}</a></h1>
+  <p class="muted">
+    posted by {{ link.user.name }} {{ link.created_at | for_humans }}
+    {% if link.page_title %}· page title: “{{ link.page_title }}”{% endif %}
+  </p>
+
+  {% if auth_user and auth_user.id == link.user_id %}
+    <form method="POST" action="{{ route('links::destroy', link.id) }}">
+      {{ csrf_field() }}
+      <input type="hidden" name="_method" value="DELETE">
+      <button>Delete link</button>
+    </form>
+  {% endif %}
+
+  <h2>Comments</h2>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment.body }} <span class="muted">— {{ comment.user.name }}, {{ comment.created_at | for_humans }}</span></li>
+    {% else %}
+      <li class="muted">No comments yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if auth_user %}
+    <form method="POST" action="{{ route('comments::store', link.id) }}">
+      {{ csrf_field() }}
+      <label for="body">Add a comment</label>
+      <textarea id="body" name="body" rows="3">{{ old("body", "") }}</textarea>
+      {% if error("body") %}<p class="error">{{ error("body") }}</p>{% endif %}
+      <button>Comment</button>
+    </form>
+  {% else %}
+    <p class="muted"><a href="{{ route('auth::show_login') }}">Log in</a> to comment.</p>
+  {% endif %}
+{% endblock %}

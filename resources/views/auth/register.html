@@ -1,0 +1,14 @@
+{% extends "layouts.app" %}
+{% import "components" as ui %}
+{% block title %}Register · {{ app_name }}{% endblock %}
+{% block content %}
+  <h1>Register</h1>
+  <form method="POST" action="{{ route('auth::register') }}">
+    {{ csrf_field() }}
+    {{ ui.field("name", "Name", form="register") }}
+    {{ ui.field("email", "Email", type="email", form="register") }}
+    {{ ui.field("password", "Password", type="password", form="register") }}
+    {{ ui.field("password_confirmation", "Confirm password", type="password", form="register") }}
+    <button>Create account</button>
+  </form>
+{% endblock %}
