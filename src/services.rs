@@ -5,7 +5,6 @@ use laravel::time::ToSpan;
 
 use crate::config::Linkboard;
 
-/// Reads the `<title>` of a web page. The container builds one and shares it.
 pub struct PageTitles {
     user_agent: String,
 }

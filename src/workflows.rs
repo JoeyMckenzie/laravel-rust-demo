@@ -6,9 +6,6 @@ use laravel::workflow::{Run, workflow};
 use crate::mail::{FirstLinkNudge, Welcome};
 use crate::models::{Link, User};
 
-/// What happens after someone registers: a welcome email now, and a nudge a day later if they
-/// still haven't posted. The run survives deploys and restarts, because each finished step is
-/// recorded and never runs twice.
 #[derive(Queueable)]
 pub struct Onboarding {
     pub user_id: i64,

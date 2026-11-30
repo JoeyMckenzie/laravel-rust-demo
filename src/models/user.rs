@@ -11,7 +11,6 @@ use super::{Comment, Link};
 pub struct User {
     pub id: i64,
     pub name: String,
-    /// Kept out of JSON and views, so the public API doesn't publish members' addresses.
     #[serde(skip_serializing)]
     pub email: String,
     #[serde(skip)]

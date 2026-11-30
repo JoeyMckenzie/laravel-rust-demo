@@ -6,11 +6,10 @@ use laravel::schedule::{self, Schedule};
 use crate::config::Linkboard;
 use crate::models::Link;
 
-/// Delete old links that nobody commented on.
 #[command("links:prune")]
+#[doc = "Delete old links that nobody commented on"]
 async fn prune_links(
-    /// Report what would be deleted without deleting it.
-    #[arg(long)]
+    #[arg(long, help = "Report what would be deleted without deleting it")]
     dry_run: bool,
     config: Section<Linkboard>,
     console: &mut Console,

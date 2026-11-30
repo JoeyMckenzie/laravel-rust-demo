@@ -1,6 +1,5 @@
 use laravel::mail::Mailable;
 
-/// Sent to a link's owner when someone else comments on it.
 #[derive(Mailable)]
 #[mail(subject = "{commenter} commented on “{link_title}”", view = "mail.new-comment")]
 pub struct NewComment {

@@ -32,7 +32,6 @@ pub async fn index() -> laravel::Result<View> {
         .paginate(10)
         .await?;
 
-    // Counting every row on each page view is wasteful, so remember the totals for a minute.
     let stats: Stats = cache::remember("stats", 1.minute(), || async {
         Ok(Stats {
             links: Link::query().count().await?,

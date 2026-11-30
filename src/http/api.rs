@@ -3,7 +3,6 @@ use laravel::prelude::*;
 
 use crate::models::Link;
 
-/// `GET /api/links`: the newest links as JSON, a page at a time.
 pub async fn index() -> laravel::Result<Json<Paginator<Link>>> {
     let links = Link::query()
         .with(Link::user)

@@ -1,4 +1,3 @@
-{# The closest thing to a Blade component: a Jinja macro. #}
 {% macro field(name, label, type="text", form=none) %}
   <label for="{{ name }}">{{ label }}</label>
   <input id="{{ name }}" name="{{ name }}" type="{{ type }}"{% if type != "password" %} value="{{ old(name, '') }}"{% endif %}>

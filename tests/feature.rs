@@ -1,8 +1,3 @@
-//! Feature tests: each one gets its own application and an empty, migrated in-memory database.
-//!
-//! Fixtures are created `quietly()`, so only the code under test fires model events.
-//! Otherwise every factory-made link would queue a title fetch and every user an onboarding run.
-
 use app::events::CommentPosted;
 use app::jobs::FetchPageTitle;
 use app::mail::{FirstLinkNudge, NewComment, Welcome};
@@ -153,7 +148,6 @@ async fn the_link_owner_is_emailed_about_other_peoples_comments(app: Application
     let owner = User::find_or_fail(link.user_id).await?;
     let commenter = User::factory().create().quietly().await?;
 
-    // Tests run queued work inline, so the queued listener has sent the mail when `post` returns.
     for author in [&commenter, &owner] {
         app.post(&format!("/links/{}/comments", link.id))
             .acting_as(author)
@@ -195,7 +189,6 @@ async fn pruning_deletes_old_links_without_comments(app: Application) -> laravel
     app.travel(31.days());
     let fresh = Link::factory().create().quietly().await?;
 
-    // `console.info` writes to stderr, which keeps stdout clean for piping.
     app.command("links:prune --dry-run").await.assert_successful().assert_error_output_contains("1 links would be pruned.");
     app.command("links:prune").await.assert_successful().assert_error_output_contains("Pruned 1 links.");
 

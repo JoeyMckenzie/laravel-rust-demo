@@ -9,7 +9,6 @@ pub struct Link {
     pub user_id: i64,
     pub url: String,
     pub title: String,
-    /// The page's own `<title>`, which the `FetchPageTitle` job fills in after the link is posted.
     pub page_title: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

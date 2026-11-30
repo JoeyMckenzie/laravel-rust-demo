@@ -6,7 +6,6 @@ use crate::http::middleware::share_user;
 use crate::models::User;
 use crate::routes;
 
-/// The application, as `main` runs it and as tests build on it.
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_auth(|auth, _| {
